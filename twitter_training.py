@@ -1,0 +1,31 @@
+import pandas as pd 
+from textblob import TextBlob
+import matplotlib.pyplot as plt
+data=pd.read_csv('twitter_training.csv')
+print(data.head())
+col_names=['ID','Entry','Sentiments','Contest']
+df=pd.read_csv('twitter_training.csv',names=col_names)
+print(df.head())
+print(df.shape)
+print(df.describe)
+print(df.isnull().sum())
+print(df.dropna(axis=0,inplace=True))
+print(df.isnull().sum())
+print(df.duplicated())
+print(df.drop_duplicates(inplace=True))
+print(df.duplicated().sum())
+print(df.shape)
+sentiment_count=df['Sentiments'].value_counts()
+print(sentiment_count)
+plt.figure(figsize=(6,3))
+sentiment_count.plot(kind='bar',color=['blue','yellow','green','violet'])
+plt.title('Sentiment Distribution')
+plt.xlabel('Number of Tweets')
+plt.xticks(rotation=0)
+brand_data=df[df['Entry'].str.contains('Microsoft',case=False)]
+brand_sentiment_counts=brand_data['Sentiments'].value_counts()
+print(brand_sentiment_counts)
+plt.figure(figsize=(6,6))
+plt.pie(brand_sentiment_counts,labels=brand_sentiment_counts.index,autopct='%1.11f%%',startangle=140)
+plt.tight_layout()
+plt.show()
